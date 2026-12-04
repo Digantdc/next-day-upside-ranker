@@ -1,0 +1,548 @@
+{
+ "r_1d": {
+  "block": "S",
+  "definition": "close/close[-1] - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (reversal; probe IC -r_1d vs r_co +0.009)"
+ },
+ "r_2d": {
+  "block": "S",
+  "definition": "close/close[-2] - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (probe -r_2d vs r_co +0.008)"
+ },
+ "r_3d": {
+  "block": "S",
+  "definition": "close/close[-3] - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (reversal)"
+ },
+ "r_5d": {
+  "block": "S",
+  "definition": "close/close[-5] - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (probe -r_5d vs r_co +0.009)"
+ },
+ "r_10d": {
+  "block": "S",
+  "definition": "close/close[-10] - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (reversal)"
+ },
+ "r_21d": {
+  "block": "S",
+  "definition": "close/close[-21] - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- weak (probe -r_21d vs r_co +0.004)"
+ },
+ "gap_1d": {
+  "block": "S",
+  "definition": "open t / close t-1 - 1 (overnight leg into t; = co_1d, one name kept)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (probe vs r_co +0.003 n.s.)"
+ },
+ "oc_1d": {
+  "block": "S",
+  "definition": "close t / open t - 1 (intraday leg of t)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "clv_1d": {
+  "block": "S",
+  "definition": "(close-low)/(high-low) on bar t, 0.5 if high==low",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (probe IC vs r_co -0.028, t -11.9)"
+ },
+ "clv_mean_5": {
+  "block": "S",
+  "definition": "mean clv_1d over 5 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "-"
+ },
+ "range_pct_1d": {
+  "block": "S",
+  "definition": "(high-low)/close on bar t",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ weak (probe vs r_co +0.008)"
+ },
+ "range_pct_5": {
+  "block": "S",
+  "definition": "mean range_pct_1d over 5 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "vol_z_1d": {
+  "block": "S",
+  "definition": "(volume t - mean of the PRIOR 20 sessions)/std of the prior 20 (probe definition)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (probe vs r_co +0.009, t 7.4)"
+ },
+ "vol_z_5": {
+  "block": "S",
+  "definition": "mean vol_z_1d over 5 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "dv_ratio_5_60": {
+  "block": "S",
+  "definition": "5-day / 60-day mean dollar volume",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "dist_20dh": {
+  "block": "S",
+  "definition": "close / max(high, 20 sessions) - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (probe vs r_co -0.017)"
+ },
+ "dist_20dl": {
+  "block": "S",
+  "definition": "close / min(low, 20 sessions) - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "dist_52wh": {
+  "block": "S",
+  "definition": "close / max(high, 252 sessions, >=126 bars) - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "dd_63": {
+  "block": "S",
+  "definition": "close / max(close, 63 sessions) - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (probe vs r_co -0.004 n.s.)"
+ },
+ "streak": {
+  "block": "S",
+  "definition": "signed count of consecutive up (+) / down (-) closes; a flat or missing day resets",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (reversal)"
+ },
+ "n_down_5": {
+  "block": "S",
+  "definition": "number of down closes in the last 5 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (reversal)"
+ },
+ "r_1d_vs_sec": {
+  "block": "S",
+  "definition": "r_1d minus the t2 median r_1d of the name's sector that day (sector from universe.csv; names not in it use the t2 market median)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "-"
+ },
+ "r_5d_vs_sec": {
+  "block": "S",
+  "definition": "r_5d minus the t2 sector median r_5d that day",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "-"
+ },
+ "r_1d_vs_mkt": {
+  "block": "S",
+  "definition": "r_1d minus the t2 equal-weight mean r_1d (winsorised +-50%)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "-"
+ },
+ "r_5d_vs_mkt": {
+  "block": "S",
+  "definition": "r_5d minus the t2 equal-weight mean r_5d (winsorised +-100%)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "-"
+ },
+ "overnight_21": {
+  "block": "S",
+  "definition": "mean overnight return (open/prev close - 1) over 21 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (overnight persistence, Lou-Polk-Skouras)"
+ },
+ "intraday_21": {
+  "block": "S",
+  "definition": "mean intraday return (close/open - 1) over 21 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "rng52w_pos": {
+  "block": "S",
+  "definition": "position of the close inside the 252-session high-low range (0..1)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "r_63d": {
+  "block": "A",
+  "definition": "close/close[-63] - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (momentum)"
+ },
+ "r_126d": {
+  "block": "A",
+  "definition": "close/close[-126] - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (momentum)"
+ },
+ "r_252d": {
+  "block": "A",
+  "definition": "close/close[-252] - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (momentum)"
+ },
+ "r_12_1": {
+  "block": "A",
+  "definition": "close[-21]/close[-252] - 1 (12-1 momentum)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (probe vs r_co +0.036, t 9.0)"
+ },
+ "px_sma20": {
+  "block": "A",
+  "definition": "close vs 20-day SMA",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "px_sma50": {
+  "block": "A",
+  "definition": "close vs 50-day SMA",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "px_sma200": {
+  "block": "A",
+  "definition": "close vs 200-day SMA",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "sma50_slope": {
+  "block": "A",
+  "definition": "10-session slope of SMA50",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "atr_pct14": {
+  "block": "A",
+  "definition": "ATR(14, Wilder ewm alpha 1/14) / close (probe definition)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ vs r_co (probe +0.013), - vs r_cc; +0.204 vs the 3% hit flag (volatility selection)"
+ },
+ "rvol_21": {
+  "block": "A",
+  "definition": "annualised std of log returns, 21 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ vs r_co (probe +0.010)"
+ },
+ "rvol_63": {
+  "block": "A",
+  "definition": "annualised std of log returns, 63 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "park_vol_21": {
+  "block": "A",
+  "definition": "Parkinson high-low vol, 21 sessions, annualised",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "beta_63": {
+  "block": "A",
+  "definition": "beta vs the t2 equal-weight index, 63 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "idio_vol_63": {
+  "block": "A",
+  "definition": "annualised std of residuals to the EW index, 63 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "skew_63": {
+  "block": "A",
+  "definition": "skew of daily returns, 63 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (lottery)"
+ },
+ "amihud_21": {
+  "block": "A",
+  "definition": "Amihud illiquidity mean(|r|/$vol) x1e6, 21 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "log_dv20": {
+  "block": "A",
+  "definition": "log of the 20-session median dollar volume",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ weak (probe vs r_co +0.006)"
+ },
+ "log_price": {
+  "block": "A",
+  "definition": "log close (split/dividend-adjusted)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "days_since_52wh": {
+  "block": "A",
+  "definition": "sessions since the bar that holds the trailing-252 high (0 = today; NaN < 126 bars)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "max_ret_21": {
+  "block": "A",
+  "definition": "max daily return in 21 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (MAX effect)"
+ },
+ "min_ret_21": {
+  "block": "A",
+  "definition": "min daily return in 21 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "up_share_21": {
+  "block": "A",
+  "definition": "share of up days, 21 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "updown_vol_20": {
+  "block": "A",
+  "definition": "up-day volume / down-day volume, 20 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "obv_slope_20": {
+  "block": "A",
+  "definition": "OBV change over 20 sessions / 20-session volume",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "hist_days": {
+  "block": "A",
+  "definition": "bars of history up to t (full panel, incl. pre-2015)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?"
+ },
+ "ew_r_1d": {
+  "block": "R",
+  "definition": "t2 equal-weight mean daily return (winsorised +-50%)",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "?"
+ },
+ "ew_r_5d": {
+  "block": "R",
+  "definition": "5-session return of the t2 equal-weight index",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "?"
+ },
+ "ew_r_21d": {
+  "block": "R",
+  "definition": "21-session return of the t2 equal-weight index",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "?"
+ },
+ "breadth_50": {
+  "block": "R",
+  "definition": "share of t2 names above their 50-day SMA",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "?"
+ },
+ "breadth_200": {
+  "block": "R",
+  "definition": "share of t2 names above their 200-day SMA",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "?"
+ },
+ "disp_1d": {
+  "block": "R",
+  "definition": "cross-sectional std of r_1d over t2 (winsorised +-50%)",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "?"
+ },
+ "share_up_1d": {
+  "block": "R",
+  "definition": "share of t2 names with r_1d > 0",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "?"
+ },
+ "newhigh_share": {
+  "block": "R",
+  "definition": "share of t2 names with close >= 99% of the 252-session high",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "?"
+ },
+ "dow": {
+  "block": "R",
+  "definition": "day of week of t (0 = Monday)",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "?"
+ },
+ "month": {
+  "block": "R",
+  "definition": "calendar month of t",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "?"
+ },
+ "vix_lag1": {
+  "block": "R",
+  "definition": "CBOE VIX close of t-1 (sp500-dashboard macro_history CBOE:VIX; TradingView). Lagged one session because the VIX close (16:15 ET) falls after the 16:00 close entry; NaN before 2016-06-24",
+  "availability_lag": "1 session (close t-1)",
+  "expected_sign": "?"
+ },
+ "earn_covered": {
+  "block": "E",
+  "definition": "1 if the name has any 8-K available at t in the EDGAR file (NOT a model feature: 0% of delisted names are covered, so it would encode survival)",
+  "availability_lag": "EDGAR acceptance <= 15:40 ET of t (window: after 15:40 ET of t-1)",
+  "expected_sign": "n/a (excluded)"
+ },
+ "n_8k_1d": {
+  "block": "E",
+  "definition": "number of 8-Ks accepted in (15:40 ET t-1, 15:40 ET t]; NaN if the name is not covered",
+  "availability_lag": "EDGAR acceptance <= 15:40 ET of t (window: after 15:40 ET of t-1)",
+  "expected_sign": "?"
+ },
+ "n_8k_5d": {
+  "block": "E",
+  "definition": "number of 8-Ks in the last 5 session windows",
+  "availability_lag": "EDGAR acceptance <= 15:40 ET of t (window: after 15:40 ET of t-1)",
+  "expected_sign": "?"
+ },
+ "f202_1d": {
+  "block": "E",
+  "definition": "1 if an 8-K with item 2.02 falls in the 1-session window",
+  "availability_lag": "EDGAR acceptance <= 15:40 ET of t (window: after 15:40 ET of t-1)",
+  "expected_sign": "? (earnings: variance up)"
+ },
+ "f101_1d": {
+  "block": "E",
+  "definition": "1 if an 8-K with item 1.01 falls in the 1-session window",
+  "availability_lag": "EDGAR acceptance <= 15:40 ET of t (window: after 15:40 ET of t-1)",
+  "expected_sign": "?"
+ },
+ "f502_1d": {
+  "block": "E",
+  "definition": "1 if an 8-K with item 5.02 falls in the 1-session window",
+  "availability_lag": "EDGAR acceptance <= 15:40 ET of t (window: after 15:40 ET of t-1)",
+  "expected_sign": "-"
+ },
+ "f701_1d": {
+  "block": "E",
+  "definition": "1 if an 8-K with item 7.01 falls in the 1-session window",
+  "availability_lag": "EDGAR acceptance <= 15:40 ET of t (window: after 15:40 ET of t-1)",
+  "expected_sign": "?"
+ },
+ "f801_1d": {
+  "block": "E",
+  "definition": "1 if an 8-K with item 8.01 falls in the 1-session window",
+  "availability_lag": "EDGAR acceptance <= 15:40 ET of t (window: after 15:40 ET of t-1)",
+  "expected_sign": "?"
+ },
+ "f202_5d": {
+  "block": "E",
+  "definition": "1 if an item-2.02 8-K falls in the last 5 session windows",
+  "availability_lag": "EDGAR acceptance <= 15:40 ET of t (window: after 15:40 ET of t-1)",
+  "expected_sign": "?"
+ },
+ "days_since_202": {
+  "block": "E",
+  "definition": "calendar days since the latest item-2.02 8-K available at t (cap 400; NaN never)",
+  "availability_lag": "EDGAR acceptance <= 15:40 ET of t (window: after 15:40 ET of t-1)",
+  "expected_sign": "?"
+ },
+ "exp_days_to_202": {
+  "block": "E",
+  "definition": "anniversary rule: 364 - days since the 2.02 four quarters back (earliest 2.02 within the last 364 days not already followed by a newer one), capped 120",
+  "availability_lag": "derived from 2.02 history (point-in-time)",
+  "expected_sign": "?"
+ },
+ "earn_tonight": {
+  "block": "E",
+  "definition": "1[exp_days_to_202 <= 1] (history: anniversary rule only; the live scorer adds universe.csv earnings_date == t or t+1)",
+  "availability_lag": "derived (anniversary rule)",
+  "expected_sign": "? (variance)"
+ },
+ "ear_last": {
+  "block": "E",
+  "definition": "abnormal return (r_1d minus t2 EW mean) on the reaction session of the latest 2.02 8-K (<= 120 days old)",
+  "availability_lag": "close of the reaction session (<= t)",
+  "expected_sign": "+ (PEAD)"
+ },
+ "days_since_ear": {
+  "block": "E",
+  "definition": "calendar days since the reaction session of ear_last",
+  "availability_lag": "same",
+  "expected_sign": "?"
+ },
+ "y_co": {
+  "block": "label",
+  "definition": "open[t+1]/close[t] - 1 (overnight; PRIMARY leg)",
+  "availability_lag": "future (label)",
+  "expected_sign": "n/a"
+ },
+ "y_cc": {
+  "block": "label",
+  "definition": "close[t+1]/close[t] - 1",
+  "availability_lag": "future (label)",
+  "expected_sign": "n/a"
+ },
+ "y_oc": {
+  "block": "label",
+  "definition": "close[t+1]/open[t+1] - 1",
+  "availability_lag": "future (label)",
+  "expected_sign": "n/a"
+ },
+ "y_oo": {
+  "block": "label",
+  "definition": "open[t+2]/open[t+1] - 1 (lagged-entry sensitivity)",
+  "availability_lag": "future (label)",
+  "expected_sign": "n/a"
+ },
+ "y_co_x": {
+  "block": "label",
+  "definition": "y_co minus its t2 within-date mean (PRIMARY training label)",
+  "availability_lag": "future (label)",
+  "expected_sign": "n/a"
+ },
+ "y_cc_x": {
+  "block": "label",
+  "definition": "y_cc minus its t2 within-date mean",
+  "availability_lag": "future (label)",
+  "expected_sign": "n/a"
+ },
+ "hit3": {
+  "block": "label",
+  "definition": "1[y_cc >= 3%]",
+  "availability_lag": "future (label)",
+  "expected_sign": "n/a"
+ },
+ "hit3_co": {
+  "block": "label",
+  "definition": "1[y_co >= 3%]",
+  "availability_lag": "future (label)",
+  "expected_sign": "n/a"
+ },
+ "t2": {
+  "block": "flag",
+  "definition": "dv20 >= $2M & close >= $1 (training universe)",
+  "availability_lag": "0",
+  "expected_sign": "n/a"
+ },
+ "t10": {
+  "block": "flag",
+  "definition": "dv20 >= $10M & close >= $5 (evaluation universe)",
+  "availability_lag": "0",
+  "expected_sign": "n/a"
+ },
+ "dv20": {
+  "block": "flag",
+  "definition": "median 20-session dollar volume",
+  "availability_lag": "0",
+  "expected_sign": "n/a"
+ },
+ "delisted": {
+  "block": "flag",
+  "definition": "1 if the symbol's last panel bar is > 30 days before the panel end (diagnostic only, never a feature)",
+  "availability_lag": "0",
+  "expected_sign": "n/a"
+ },
+ "close": {
+  "block": "flag",
+  "definition": "close t (adjusted)",
+  "availability_lag": "0",
+  "expected_sign": "n/a"
+ }
+}

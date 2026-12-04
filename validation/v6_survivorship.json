@@ -1,0 +1,135 @@
+{
+ "t10_rows_share_delisted_flag": 0.0065642545232061115,
+ "t10_rows_share_delist_within_250": 0.0013417219865878157,
+ "picks": [
+  {
+   "segment": "delists within 60 sessions",
+   "n_picks": 14,
+   "share_of_picks": 0.000618921308576481
+  },
+  {
+   "segment": "delists within 250 sessions",
+   "n_picks": 125,
+   "share_of_picks": 0.005526083112290009,
+   "ex_co_bp": {
+    "est": 12.844940547005162,
+    "lo": -49.35498221251894,
+    "hi": 79.29556511446336
+   },
+   "mean_raw_y_co_bp": 21.138437271118164
+  },
+  {
+   "segment": "delisted flag (any time)",
+   "n_picks": 1140,
+   "share_of_picks": 0.050397877984084884,
+   "ex_co_bp": {
+    "est": 56.772032053948685,
+    "lo": 19.36076867522719,
+    "hi": 94.38603315730258
+   },
+   "mean_raw_y_co_bp": 61.23703384399414
+  },
+  {
+   "segment": "survivors",
+   "n_picks": 21480,
+   "share_of_picks": 0.9496021220159151,
+   "ex_co_bp": {
+    "est": 46.95512406797858,
+    "lo": 36.25834303220228,
+    "hi": 60.43978204543094
+   },
+   "mean_raw_y_co_bp": 52.07115936279297
+  },
+  {
+   "segment": "recovered via Yahoo (owner-approved exception)",
+   "n_picks": 208,
+   "share_of_picks": 0.009195402298850575,
+   "ex_co_bp": {
+    "est": -30.915829136351473,
+    "lo": -84.18997926748979,
+    "hi": 4.886892526198104
+   },
+   "mean_raw_y_co_bp": -28.435955047607422
+  },
+  {
+   "segment": "recovered via TradingView",
+   "n_picks": 932,
+   "share_of_picks": 0.04120247568523431,
+   "ex_co_bp": {
+    "est": 76.3418551522131,
+    "lo": 35.09566648320331,
+    "hi": 117.22032894346509
+   },
+   "mean_raw_y_co_bp": 81.24989318847656
+  }
+ ],
+ "book_top10_all": {
+  "est": 47.44987539883649,
+  "lo": 36.64398188547113,
+  "hi": 60.461600098900135,
+  "p": 0.001,
+  "n_days": 2262
+ },
+ "book_top10_excl_delist_within_250": {
+  "vs_restricted_universe": {
+   "est": 47.411858141336104,
+   "lo": 36.53701366751713,
+   "hi": 60.41374513758913,
+   "p": 0.001,
+   "n_days": 2262
+  },
+  "vs_full_t10_mean": {
+   "est": 47.40177402573737,
+   "lo": 36.52703818967521,
+   "hi": 60.40345820090465,
+   "p": 0.001,
+   "n_days": 2262
+  },
+  "paired_minus_full": {
+   "est": -0.04810137309912788,
+   "lo": -0.4890685710351056,
+   "hi": 0.37775338779572315,
+   "p": 0.823,
+   "n_days": 2262
+  }
+ },
+ "book_top10_excl_all_delisted": {
+  "vs_restricted_universe": {
+   "est": 45.80068144988486,
+   "lo": 35.537356932454934,
+   "hi": 58.904767662124804,
+   "p": 0.001,
+   "n_days": 2262
+  },
+  "vs_full_t10_mean": {
+   "est": 45.776894404444754,
+   "lo": 35.52541336204199,
+   "hi": 58.86717332633291,
+   "p": 0.001,
+   "n_days": 2262
+  },
+  "paired_minus_full": {
+   "est": -1.6729809943917306,
+   "lo": -3.7119115461490257,
+   "hi": 0.20233566124377975,
+   "p": 0.095,
+   "n_days": 2262
+  }
+ },
+ "last_bar_rows": {
+  "t10_rows_without_label": 220,
+  "t10_last_bar_rows": 220,
+  "top10_picks_total": 22620,
+  "top10_picks_without_label": 7,
+  "top10_picks_last_bar": 7,
+  "impact_bp_per_day_if_minus30pct": -0.9283819628647215,
+  "impact_bp_per_day_if_minus100pct": -3.094606542882405,
+  "symbols": [
+   "AZN",
+   "IPXL~D2018",
+   "NBIS",
+   "TOP"
+  ]
+ },
+ "not_measurable": "Names delisted 2016-2025 that neither TradingView nor the owner-approved Yahoo pull could recover are absent from the panel; with no CRSP-style complete listing/delisting-return source the size of that set and their returns are unknown, so the haircut on the ML book cannot be measured (only bounded by the recovered subset)."
+}

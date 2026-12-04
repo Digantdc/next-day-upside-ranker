@@ -1,0 +1,264 @@
+{
+ "model": "M-023 X6 (3-seed)",
+ "status": "SHADOW \u2014 NOT FIT \u2014 no orders",
+ "rating": "NOT FIT (VAL_M-023_v1) - shadow only",
+ "generated_utc": "2026-10-06T12:14:49+00:00",
+ "triggers": {
+  "RED": "after >= 60 settled sessions: 60-session rolling X6 top-10 net (40 bp) < -10 bp/day OR 60-session rolling daily-IC NW t < 0",
+  "AMBER": "top-10 overlap snapshot-vs-close scoring < 50% on the latest settled session OR a freshness check fails",
+  "GREEN": "otherwise (operational status only)"
+ },
+ "sessions_settled": 1,
+ "freshness": {
+  "last_completed_session": "2026-10-05",
+  "latest_snapshot": "2026-09-03",
+  "sessions_since_first_snapshot": 22,
+  "missing_snapshots": [
+   "2026-09-04",
+   "2026-09-08",
+   "2026-09-09",
+   "2026-09-10",
+   "2026-09-11",
+   "2026-09-14",
+   "2026-09-15",
+   "2026-09-16",
+   "2026-09-17",
+   "2026-09-18",
+   "2026-09-21",
+   "2026-09-22",
+   "2026-09-23",
+   "2026-09-24",
+   "2026-09-25",
+   "2026-09-28",
+   "2026-09-29",
+   "2026-09-30",
+   "2026-10-01",
+   "2026-10-02",
+   "2026-10-05"
+  ],
+  "unsettled": [],
+  "ohlcv_last_us_date": "2026-10-05"
+ },
+ "ic": {
+  "mean_all": 0.07910295594168656,
+  "nw_t_all": NaN,
+  "mean_60": 0.07910295594168656,
+  "nw_t_60": NaN,
+  "share_pos": 1.0,
+  "benchmarks_mean_all": {
+   "b3": -0.023605234685648752,
+   "b4": 0.1813056676014164,
+   "b6": 0.11159298914327404
+  }
+ },
+ "books": {
+  "x6_top5": {
+   "ex_co": {
+    "all_bp": -133.47023047746734,
+    "last60_bp": -133.47023047746734
+   },
+   "net20": {
+    "all_bp": -153.47023047746734,
+    "last60_bp": -153.47023047746734
+   },
+   "net40": {
+    "all_bp": -173.47023047746734,
+    "last60_bp": -173.47023047746734
+   },
+   "raw_co": {
+    "all_bp": -191.29349352732294,
+    "last60_bp": -191.29349352732294
+   },
+   "hit3": 0.4,
+   "hit3_co": 0.0
+  },
+  "x6_top10": {
+   "ex_co": {
+    "all_bp": -129.98967936209598,
+    "last60_bp": -129.98967936209598
+   },
+   "net20": {
+    "all_bp": -149.98967936209598,
+    "last60_bp": -149.98967936209598
+   },
+   "net40": {
+    "all_bp": -169.98967936209598,
+    "last60_bp": -169.98967936209598
+   },
+   "raw_co": {
+    "all_bp": -187.81294241195158,
+    "last60_bp": -187.81294241195158
+   },
+   "hit3": 0.3,
+   "hit3_co": 0.0
+  },
+  "x6_top20": {
+   "ex_co": {
+    "all_bp": -30.897372534948644,
+    "last60_bp": -30.897372534948644
+   },
+   "net20": {
+    "all_bp": -50.897372534948644,
+    "last60_bp": -50.897372534948644
+   },
+   "net40": {
+    "all_bp": -70.89737253494864,
+    "last60_bp": -70.89737253494864
+   },
+   "raw_co": {
+    "all_bp": -88.72063558480424,
+    "last60_bp": -88.72063558480424
+   },
+   "hit3": 0.35,
+   "hit3_co": 0.0
+  },
+  "b6_top5": {
+   "ex_co": {
+    "all_bp": 123.81068076945964,
+    "last60_bp": 123.81068076945964
+   },
+   "net20": {
+    "all_bp": 103.81068076945964,
+    "last60_bp": 103.81068076945964
+   },
+   "net40": {
+    "all_bp": 83.81068076945964,
+    "last60_bp": 83.81068076945964
+   },
+   "raw_co": {
+    "all_bp": 65.98741771960404,
+    "last60_bp": 65.98741771960404
+   },
+   "hit3": 0.6,
+   "hit3_co": 0.0
+  },
+  "b6_top10": {
+   "ex_co": {
+    "all_bp": 120.73354796017951,
+    "last60_bp": 120.73354796017951
+   },
+   "net20": {
+    "all_bp": 100.73354796017951,
+    "last60_bp": 100.73354796017951
+   },
+   "net40": {
+    "all_bp": 80.73354796017951,
+    "last60_bp": 80.73354796017951
+   },
+   "raw_co": {
+    "all_bp": 62.91028491032391,
+    "last60_bp": 62.91028491032391
+   },
+   "hit3": 0.5,
+   "hit3_co": 0.0
+  },
+  "b3_top5": {
+   "ex_co": {
+    "all_bp": 11.517305576227848,
+    "last60_bp": 11.517305576227848
+   },
+   "net20": {
+    "all_bp": -8.482694423772152,
+    "last60_bp": -8.482694423772152
+   },
+   "net40": {
+    "all_bp": -28.482694423772152,
+    "last60_bp": -28.482694423772152
+   },
+   "raw_co": {
+    "all_bp": -46.30595747362776,
+    "last60_bp": -46.30595747362776
+   },
+   "hit3": 0.0,
+   "hit3_co": 0.0
+  },
+  "b3_top10": {
+   "ex_co": {
+    "all_bp": 32.879116406179214,
+    "last60_bp": 32.879116406179214
+   },
+   "net20": {
+    "all_bp": 12.879116406179213,
+    "last60_bp": 12.879116406179213
+   },
+   "net40": {
+    "all_bp": -7.120883593820788,
+    "last60_bp": -7.120883593820788
+   },
+   "raw_co": {
+    "all_bp": -24.94414664367639,
+    "last60_bp": -24.94414664367639
+   },
+   "hit3": 0.0,
+   "hit3_co": 0.0
+  },
+  "b4_top10": {
+   "ex_co": {
+    "all_bp": 45.693587482413335,
+    "last60_bp": 45.693587482413335
+   },
+   "net20": {
+    "all_bp": 25.693587482413335,
+    "last60_bp": 25.693587482413335
+   },
+   "net40": {
+    "all_bp": 5.693587482413333,
+    "last60_bp": 5.693587482413333
+   },
+   "raw_co": {
+    "all_bp": -12.129675567442266,
+    "last60_bp": -12.129675567442266
+   },
+   "hit3": 0.3,
+   "hit3_co": 0.0
+  }
+ },
+ "paired_same_days": {
+  "x6_minus_b6_top5_ex_co": {
+   "mean_bp": -257.28091124692696,
+   "nw_t": NaN
+  },
+  "x6_minus_b3_top5_ex_co": {
+   "mean_bp": -144.9875360536952,
+   "nw_t": NaN
+  },
+  "x6_minus_b6_top10_ex_co": {
+   "mean_bp": -250.7232273222755,
+   "nw_t": NaN
+  },
+  "x6_minus_b3_top10_ex_co": {
+   "mean_bp": -162.8687957682752,
+   "nw_t": NaN
+  }
+ },
+ "decision_gap": {
+  "latest_overlap_top10_close": 1.0,
+  "latest_changed_top10_if_scored_on_close": 0.0,
+  "mean_overlap_top10_close_20": 1.0,
+  "mean_abs_gap_bp_t10_20": 0.0,
+  "mean_abs_gap_bp_x6top10_20": 0.0,
+  "x6_rank_rho_snap_vs_close_20": 0.9999999999999998,
+  "late_feature_rho_20": {
+   "r_1d": 0.9999999999999998,
+   "clv_1d": 1.0,
+   "oc_1d": 0.9999999999999998,
+   "range_pct_1d": 1.0,
+   "vol_z_1d": 0.9999999999999998
+  },
+  "close_scored_top10_ex_co_all_bp": -129.98967936209598
+ },
+ "red_note": "RED triggers armed after 60 settled sessions (1 so far)",
+ "latest_session": {
+  "date": "2026-09-03",
+  "ic_x6": 0.07910295594168656,
+  "x6_top10_ex_co_bp": -129.98967936209598,
+  "x6_top10_net40_bp": -169.98967936209598,
+  "b6_top10_ex_co_bp": 120.73354796017951,
+  "b3_top10_ex_co_bp": 32.879116406179214
+ },
+ "verdict": "AMBER",
+ "reasons": [
+  "no snapshot for the last completed session 2026-10-05"
+ ],
+ "dry_run": true
+}

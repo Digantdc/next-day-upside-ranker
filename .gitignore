@@ -1,0 +1,13 @@
+# Kept local (see README): raw data, run state, large artefacts, logs
+data/
+state/
+*.parquet
+*.npz
+*.f32
+*.pkl
+*.joblib
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/

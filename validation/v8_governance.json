@@ -1,0 +1,118 @@
+{
+ "timestamps": {
+  "spec_v01": [
+   "2026-10-06 16:30 SGT"
+  ],
+  "spec_preregistration_marks": [
+   "pre-registered 2026-10-06 17:00 SGT, before any model run"
+  ],
+  "first_log_entry": {
+   "ts": "2026-10-06 17:10:46",
+   "what": "config=BENCH_ONLY",
+   "retro": false
+  },
+  "first_model_entry": {
+   "ts": "2026-10-06 17:27:26",
+   "what": "config=X1_TIMING",
+   "retro": false
+  },
+  "retro_logged_entries": [
+   {
+    "ts": "2026-10-06 17:31:20",
+    "what": "config=DIAG_BENCH_REPRO",
+    "retro": true
+   }
+  ],
+  "spec_mtime": "2026-10-06 18:24",
+  "probe_results_mtime": "2026-10-06 16:40",
+  "n_entries": 30
+ },
+ "bands_top10": {
+  "y_cc_ge3": {
+   "picks_rate": 0.26047745358090185,
+   "atr_matched_rate": 0.1987171122723732,
+   "ratio": 1.3107952838197263,
+   "ratio_ci": [
+    1.2696063540857445,
+    1.3515420887430203
+   ],
+   "universe_rate": 0.08261997235426048
+  },
+  "y_cc_3to10": {
+   "picks_rate": 0.19301503094606545,
+   "atr_matched_rate": 0.171842280154689,
+   "ratio": 1.123210369254395,
+   "ratio_ci": [
+    1.0791440875755591,
+    1.1644514365893297
+   ],
+   "universe_rate": 0.07653130735924438
+  },
+  "y_cc_ge10": {
+   "picks_rate": 0.06746242263483644,
+   "atr_matched_rate": 0.02687483211768419,
+   "ratio": 2.5102453603959365,
+   "ratio_ci": [
+    2.273548082220888,
+    2.76001559663085
+   ],
+   "universe_rate": 0.006088664995016101
+  },
+  "y_cc_le_m3": {
+   "picks_rate": 0.27524314765694075,
+   "atr_matched_rate": 0.20069209735809132,
+   "ratio": 1.371469785209476,
+   "ratio_ci": [
+    1.323013876315005,
+    1.4175736896533928
+   ],
+   "universe_rate": 0.0816005322126579
+  },
+  "y_co_ge3": {
+   "picks_rate": 0.13664898320070734,
+   "atr_matched_rate": 0.06228372054499281,
+   "ratio": 2.1939759218782413,
+   "ratio_ci": [
+    2.027682161509297,
+    2.395698948900116
+   ],
+   "universe_rate": 0.02186145181816478
+  },
+  "y_co_3to10": {
+   "picks_rate": 0.11366047745358092,
+   "atr_matched_rate": 0.056045913417962466,
+   "ratio": 2.0279886707520984,
+   "ratio_ci": [
+    1.849219235680083,
+    2.2326599719872444
+   ],
+   "universe_rate": 0.020340964120686717
+  },
+  "y_co_ge10": {
+   "picks_rate": 0.022988505747126436,
+   "atr_matched_rate": 0.006237807127030337,
+   "ratio": 3.6853505212609363,
+   "ratio_ci": [
+    3.303922993284574,
+    4.110225618275386
+   ],
+   "universe_rate": 0.0015204876974780606
+  },
+  "y_co_le_m3": {
+   "picks_rate": 0.08930150309460655,
+   "atr_matched_rate": 0.053219917613945185,
+   "ratio": 1.6779714644129196,
+   "ratio_ci": [
+    1.5394555767169387,
+    1.8125258731076626
+   ],
+   "universe_rate": 0.02076116145676989
+  }
+ },
+ "effective_sample": {
+  "features_S_A": 53,
+  "test_dates": 2262,
+  "t10_rows": 3574511,
+  "note": "labels are 1-session and cross-sectionally correlated; the effective sample for the daily IC/book is the number of dates (2,262 OOS), not rows; min_child_weight 200 and depth 4 bound leaf size"
+ }
+}

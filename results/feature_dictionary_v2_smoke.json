@@ -1,0 +1,873 @@
+{
+ "_note": "M-023 v2 feature blocks; kind=xs is ranked within date over t2 by the harness, kind=date is used raw",
+ "_aliases_not_stored": {
+  "rsl_ch21": "RS line 21-day change = (1+r_21d)/(1+EW r_21d) - 1: within a date the EW term is a constant, so its ranks equal r_21d (base) - not stored",
+  "rs_1w / rs_1m / rs_3m / rs_6m": "return vs the market over 5/21/63/126 sessions: rank-identical within date to base r_5d / r_21d / r_63d / r_126d - not stored",
+  "sec_rel5_rank": "rank of r_5d minus the sector median: rank-identical to base r_5d_vs_sec - not stored",
+  "sec_r21_vs_mkt": "sector r_21d minus market r_21d: rank-identical within date to sec_r21 - not stored",
+  "r_5d_across": "industry median r_5d = ind_r5 (Da-Liu-Schaumburg across part)",
+  "n_up_21": "count of up days in 21 sessions = base up_share_21 x 21 - not stored",
+  "earn_soon": "expected earnings tonight/tomorrow (anniversary rule) = base earn_tonight - not stored",
+  "dow": "day of week = base R-block dow (reused in the CAL family for X7_CAL)"
+ },
+ "on_63": {
+  "block": "ON",
+  "definition": "mean overnight return (open/prev close - 1) over 63 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (overnight persistence, Lou-Polk-Skouras)",
+  "where_else_used": "base overnight_21",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0048,
+  "nan_rate_t10_rows": 0.0001
+ },
+ "on_tug252": {
+  "block": "ON",
+  "definition": "mean overnight minus mean intraday return over 252 sessions (tug of war; ranked within date)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (persistent overnight clientele)",
+  "where_else_used": "base overnight_21 / intraday_21",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0076,
+  "nan_rate_t10_rows": 0.0019
+ },
+ "on_pos21": {
+  "block": "ON",
+  "definition": "share of positive overnight gaps in 21 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0042,
+  "nan_rate_t10_rows": 0.0
+ },
+ "d_sma20": {
+  "block": "MA",
+  "definition": "(close - SMA20) / ATR14 (signed distance in ATR units)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- at 1d (stretch reverts)",
+  "where_else_used": "Cockpit IBD tab d_sma50/d_sma200 (in %, ibd.json); base px_sma* in %",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0029,
+  "nan_rate_t10_rows": 0.0
+ },
+ "d_sma50": {
+  "block": "MA",
+  "definition": "(close - SMA50) / ATR14 (signed distance in ATR units)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- at 1d (stretch reverts)",
+  "where_else_used": "Cockpit IBD tab d_sma50/d_sma200 (in %, ibd.json); base px_sma* in %",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0041,
+  "nan_rate_t10_rows": 0.0
+ },
+ "d_sma200": {
+  "block": "MA",
+  "definition": "(close - SMA200) / ATR14 (signed distance in ATR units)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- at 1d (stretch reverts)",
+  "where_else_used": "Cockpit IBD tab d_sma50/d_sma200 (in %, ibd.json); base px_sma* in %",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0073,
+  "nan_rate_t10_rows": 0.0018
+ },
+ "ap_sma20": {
+  "block": "MA",
+  "definition": "|d_sma20| 5 sessions ago minus |d_sma20| today (> 0 = approaching the MA, < 0 = leaving it)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (owner hypothesis: approaching an MA helps)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.004,
+  "nan_rate_t10_rows": 0.0002
+ },
+ "ap_sma50": {
+  "block": "MA",
+  "definition": "|d_sma50| 5 sessions ago minus |d_sma50| today (> 0 = approaching the MA, < 0 = leaving it)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (owner hypothesis: approaching an MA helps)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.005,
+  "nan_rate_t10_rows": 0.0002
+ },
+ "ap_sma200": {
+  "block": "MA",
+  "definition": "|d_sma200| 5 sessions ago minus |d_sma200| today (> 0 = approaching the MA, < 0 = leaving it)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (owner hypothesis: approaching an MA helps)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0085,
+  "nan_rate_t10_rows": 0.0022
+ },
+ "near_sma20": {
+  "block": "MA",
+  "definition": "1 if the close is within +-0.5 ATR14 of SMA20",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (owner hypothesis: support at the MA)",
+  "where_else_used": "Cockpit IBD/Picks d_sma50 columns (ibd.json, picks.json) in %",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0029,
+  "nan_rate_t10_rows": 0.0
+ },
+ "near_sma50": {
+  "block": "MA",
+  "definition": "1 if the close is within +-0.5 ATR14 of SMA50",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (owner hypothesis: support at the MA)",
+  "where_else_used": "Cockpit IBD/Picks d_sma50 columns (ibd.json, picks.json) in %",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0041,
+  "nan_rate_t10_rows": 0.0
+ },
+ "near_sma200": {
+  "block": "MA",
+  "definition": "1 if the close is within +-0.5 ATR14 of SMA200",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (owner hypothesis: support at the MA)",
+  "where_else_used": "Cockpit IBD/Picks d_sma50 columns (ibd.json, picks.json) in %",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0073,
+  "nan_rate_t10_rows": 0.0018
+ },
+ "x_sma50_1": {
+  "block": "MA",
+  "definition": "+1 close crossed above SMA50 today, -1 crossed below, 0 none",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (breakout vs fade)",
+  "where_else_used": "none found in the estate (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0048,
+  "nan_rate_t10_rows": 0.0002
+ },
+ "x_sma50_5": {
+  "block": "MA",
+  "definition": "most recent SMA50 cross within the last 5 sessions (+1 up / -1 down / 0 none)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?",
+  "where_else_used": "none found in the estate (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0048,
+  "nan_rate_t10_rows": 0.0002
+ },
+ "x_sma200_1": {
+  "block": "MA",
+  "definition": "+1 close crossed above SMA200 today, -1 crossed below, 0 none",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (breakout vs fade)",
+  "where_else_used": "none found in the estate (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.008,
+  "nan_rate_t10_rows": 0.002
+ },
+ "x_sma200_5": {
+  "block": "MA",
+  "definition": "most recent SMA200 cross within the last 5 sessions (+1 up / -1 down / 0 none)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?",
+  "where_else_used": "none found in the estate (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.008,
+  "nan_rate_t10_rows": 0.002
+ },
+ "ma_stack": {
+  "block": "MA",
+  "definition": "sign(SMA20-SMA50) + sign(SMA50-SMA200) + sign(SMA20-SMA200): +3 = fully stacked up, -3 = stacked down",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (SPEC: MA-stack audit favoured mean reversion)",
+  "where_else_used": "M-021 MA-stack audit; Cockpit IBD ma_above_n",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0081,
+  "nan_rate_t10_rows": 0.0018
+ },
+ "ema8_21": {
+  "block": "MA",
+  "definition": "EMA8/EMA21 - 1 (short trend state)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?",
+  "where_else_used": "Cockpit IBD tab d_ema8/d_ema21",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "ema_xdays": {
+  "block": "MA",
+  "definition": "signed sessions since the last EMA8/EMA21 cross (+k = EMA8 above for k sessions; cap 252)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?",
+  "where_else_used": "Cockpit IBD tab d_ema8/d_ema21 (ibd.json)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "bb_pctb": {
+  "block": "MA",
+  "definition": "Bollinger %b (20, 2): position of the close inside the bands (0 = lower, 1 = upper)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (band stretch reverts)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0113,
+  "nan_rate_t10_rows": 0.0025
+ },
+ "bb_bw_pct": {
+  "block": "MA",
+  "definition": "Bollinger bandwidth (4 sd / SMA20) percentile within the name's own trailing 252 sessions (squeeze = low)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0167,
+  "nan_rate_t10_rows": 0.0042
+ },
+ "days_x200": {
+  "block": "MA",
+  "definition": "signed sessions since the close last crossed SMA200 (+k = above for k sessions; cap 500)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?",
+  "where_else_used": "Cockpit IBD tab d_sma200 (ibd.json)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0073,
+  "nan_rate_t10_rows": 0.0018
+ },
+ "nh20": {
+  "block": "MA",
+  "definition": "1 if today's high is the 20-session high",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (breakout)",
+  "where_else_used": "base dist_20dh (continuous)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "nl20": {
+  "block": "MA",
+  "definition": "1 if today's low is the 20-session low",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (capitulation reverts)",
+  "where_else_used": "base dist_20dl (continuous)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "d52wh_atr": {
+  "block": "MA",
+  "definition": "(close - 252-session high) / ATR14 (<= 0)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?",
+  "where_else_used": "base dist_52wh in %; Cockpit IBD hi_52w",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0016,
+  "nan_rate_t10_rows": 0.0003
+ },
+ "dv_z60": {
+  "block": "ATT",
+  "definition": "z-score of log dollar volume today vs the prior 60 sessions",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (high-volume return premium, Gervais-Kaniel-Mingelgrin)",
+  "where_else_used": "base vol_z_1d (volume, 20 days)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0064,
+  "nan_rate_t10_rows": 0.0
+ },
+ "vol_ratio20": {
+  "block": "ATT",
+  "definition": "volume / mean volume of the prior 20 sessions (turnover ratio; ranked within date = turnover percentile)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+",
+  "where_else_used": "base vol_z_1d / dv_ratio_5_60",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0041,
+  "nan_rate_t10_rows": 0.0
+ },
+ "vol_up_dn": {
+  "block": "ATT",
+  "definition": "1 if a down close came on higher volume than the previous session (distribution day)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (IBD distribution)",
+  "where_else_used": "IBD distribution-day concept (market level); not in the estate",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0019,
+  "nan_rate_t10_rows": 0.0001
+ },
+ "abvol3": {
+  "block": "ATT",
+  "definition": "3-day cumulative abnormal volume: mean volume t-2..t / mean volume t-22..t-3 - 1",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (attention)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0055,
+  "nan_rate_t10_rows": 0.0003
+ },
+ "dsince_vmax63": {
+  "block": "ATT",
+  "definition": "sessions since the 63-session volume maximum (0 = today)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0023,
+  "nan_rate_t10_rows": 0.0
+ },
+ "abs_r1": {
+  "block": "ATT",
+  "definition": "|r_1d| (ranked within date = extreme-return attention percentile)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (attention)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0019,
+  "nan_rate_t10_rows": 0.0001
+ },
+ "amihud_ch": {
+  "block": "ATT",
+  "definition": "Amihud illiquidity mean over 5 sessions / mean over 60 sessions (liquidity shock)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (illiquidity premium) / ?",
+  "where_else_used": "base amihud_21 (level)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0102,
+  "nan_rate_t10_rows": 0.0006
+ },
+ "sec_r1": {
+  "block": "SEC",
+  "definition": "median r_1d of the name's sector (known t2 members, >= 5); sector from universe.csv, unclassified names take a hash-chosen known name's sector",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "+ (sector momentum) / - at 1d (sector reversal)",
+  "where_else_used": "Cockpit Markets tab sector cells (rotation.json); accel window study 2026-09-28: no edge",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "sec_r5": {
+  "block": "SEC",
+  "definition": "median r_5d of the name's sector (known t2 members, >= 5); sector from universe.csv, unclassified names take a hash-chosen known name's sector",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "+ (sector momentum) / - at 1d (sector reversal)",
+  "where_else_used": "Cockpit Markets tab sector cells (rotation.json); accel window study 2026-09-28: no edge",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "sec_r21": {
+  "block": "SEC",
+  "definition": "median r_21d of the name's sector (known t2 members, >= 5); sector from universe.csv, unclassified names take a hash-chosen known name's sector",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "+ (sector momentum) / - at 1d (sector reversal)",
+  "where_else_used": "Cockpit Markets tab sector cells (rotation.json); accel window study 2026-09-28: no edge",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "sec_r63": {
+  "block": "SEC",
+  "definition": "median r_63d of the name's sector (known t2 members, >= 5); sector from universe.csv, unclassified names take a hash-chosen known name's sector",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "+ (sector momentum) / - at 1d (sector reversal)",
+  "where_else_used": "Cockpit Markets tab sector cells (rotation.json); accel window study 2026-09-28: no edge",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "ind_r1": {
+  "block": "SEC",
+  "definition": "median r_1d of the name's industry (known t2 members >= 5, else NaN); 248 universe.csv industries",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "+ (industry momentum, Moskowitz-Grinblatt) / ? at 1d",
+  "where_else_used": "none in the estate (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.1229,
+  "nan_rate_t10_rows": 0.156
+ },
+ "ind_r5": {
+  "block": "SEC",
+  "definition": "median r_5d of the name's industry (known t2 members >= 5, else NaN); 248 universe.csv industries",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "+ (industry momentum, Moskowitz-Grinblatt) / ? at 1d",
+  "where_else_used": "none in the estate (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.1229,
+  "nan_rate_t10_rows": 0.156
+ },
+ "ind_r21": {
+  "block": "SEC",
+  "definition": "median r_21d of the name's industry (known t2 members >= 5, else NaN); 248 universe.csv industries",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "+ (industry momentum, Moskowitz-Grinblatt) / ? at 1d",
+  "where_else_used": "none in the estate (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.1229,
+  "nan_rate_t10_rows": 0.156
+ },
+ "sec_pct_r1": {
+  "block": "SEC",
+  "definition": "within-(date, sector) percentile of r_1d over t2 names",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "- (reversal within sector)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.1943,
+  "nan_rate_t10_rows": 0.0001
+ },
+ "sec_pct_r5": {
+  "block": "SEC",
+  "definition": "within-(date, sector) percentile of r_5d over t2 names",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "-",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.1943,
+  "nan_rate_t10_rows": 0.0001
+ },
+ "ind_pct_r1": {
+  "block": "SEC",
+  "definition": "within-(date, industry) percentile of r_1d over t2 names (>= 5 names)",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "- (Da-Liu-Schaumburg: within-industry reversal)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.3016,
+  "nan_rate_t10_rows": 0.1561
+ },
+ "ind_pct_r5": {
+  "block": "SEC",
+  "definition": "within-(date, industry) percentile of r_5d over t2 names (>= 5 names)",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "-",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.3016,
+  "nan_rate_t10_rows": 0.1561
+ },
+ "sec_breadth50": {
+  "block": "SEC",
+  "definition": "share of the sector's known t2 names above their SMA50",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "+ (sector trend)",
+  "where_else_used": "Cockpit breadth (home.json wbreadth, market level)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "sec_disp1": {
+  "block": "SEC",
+  "definition": "cross-sectional std of r_1d (winsorised +-50%) within the sector's known t2 names",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "? (dispersion raises reversal payoff)",
+  "where_else_used": "base disp_1d is the market version (R block)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "sec_mom_rank": {
+  "block": "SEC",
+  "definition": "percentile rank of the sector's median r_21d among the 11 GICS sectors that day",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "+ (sector momentum)",
+  "where_else_used": "Cockpit Markets (rotation) tab sector view",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "ind_lead_r1": {
+  "block": "SEC",
+  "definition": "median r_1d of the industry's 5 largest known t2 names by dv20, excluding self (industry needs >= 6 eligible names, else NaN)",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "+ (Hou 2007 big-to-small lead-lag)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.1557,
+  "nan_rate_t10_rows": 0.195
+ },
+ "qqq_r1": {
+  "block": "SEC",
+  "definition": "QQQ close/close[-1] - 1 on day t (sp500-dashboard ohlcv.parquet; from 2016-07-06)",
+  "availability_lag": "0 (close t)",
+  "expected_sign": "? (date-level; acts through interactions)",
+  "where_else_used": "index proxy in sp500-dashboard ohlcv.parquet",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "smh_r1": {
+  "block": "SEC",
+  "definition": "SMH close/close[-1] - 1 on day t (from 2016-07-06)",
+  "availability_lag": "0 (close t)",
+  "expected_sign": "? (date-level)",
+  "where_else_used": "index proxy in sp500-dashboard ohlcv.parquet",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "r1_vs_ind": {
+  "block": "SEC",
+  "definition": "r_1d minus the industry median r_1d",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "- (within-industry reversal)",
+  "where_else_used": "base r_1d_vs_sec is the sector version",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.1247,
+  "nan_rate_t10_rows": 0.1561
+ },
+ "r5_vs_ind": {
+  "block": "SEC",
+  "definition": "r_5d minus the industry median r_5d (Da-Liu-Schaumburg within-industry part; the across part is ind_r5)",
+  "availability_lag": "0 (bar close t; t2 cross-section of t)",
+  "expected_sign": "- (within-industry reversal)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.1249,
+  "nan_rate_t10_rows": 0.1561
+ },
+ "rs_rating": {
+  "block": "RS",
+  "definition": "IBD-style RS rating: within-date t2 percentile of 0.4 r_63 + 0.2 r_126 + 0.2 r_189 + 0.2 r_252 (cumulative returns; = weights 1.0/0.6/0.4/0.2 on the last four quarters)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (momentum) / - at 1d?",
+  "where_else_used": "IBD RS Rating (O'Neil); Cockpit IBD tab rs (ibd.json)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.201,
+  "nan_rate_t10_rows": 0.0069
+ },
+ "rsl_52wh": {
+  "block": "RS",
+  "definition": "1 if the RS line (close / t2 equal-weight index) is at its 252-session high",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (IBD: RS line leads price)",
+  "where_else_used": "IBD 'RS line at new high' concept (ibd_emails.json source); not computed in the estate",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0016,
+  "nan_rate_t10_rows": 0.0003
+ },
+ "rs_accel": {
+  "block": "RS",
+  "definition": "RS acceleration = t2 percentile of r_10d minus t2 percentile of r_21d (Cockpit 'Accel' = RS 2W - RS 1M)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (accel window study: no 1-2 wk edge)",
+  "where_else_used": "Cockpit Markets tab accel (rotation.json), Swing tab rs_1m",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.1944,
+  "nan_rate_t10_rows": 0.0003
+ },
+ "resid_mom": {
+  "block": "RS",
+  "definition": "residual momentum 6-1: mean / std of market-model residuals (beta 252 vs the t2 EW index, estimated at t) over sessions t-125..t-21 (Blitz-Huij-Martens)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+ (residual momentum)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0094,
+  "nan_rate_t10_rows": 0.0019
+ },
+ "int_mom": {
+  "block": "RS",
+  "definition": "intermediate momentum log(close[-126]/close[-252]) = log(1+r_252) - log(1+r_126) (Novy-Marx 12-7)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "+",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0161,
+  "nan_rate_t10_rows": 0.0068
+ },
+ "r21_vs_sec": {
+  "block": "RS",
+  "definition": "r_21d minus the sector median r_21d (1-month sector-relative strength)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?",
+  "where_else_used": "base r_5d_vs_sec is the 5-day version",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0024,
+  "nan_rate_t10_rows": 0.0002
+ },
+ "max5": {
+  "block": "RS",
+  "definition": "mean of the 5 largest daily returns in 21 sessions (Bali-Cakici-Whitelaw MAX(5), lottery proxy)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "- (lottery stocks underperform)",
+  "where_else_used": "base max_ret_21 is MAX(1)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0042,
+  "nan_rate_t10_rows": 0.0
+ },
+ "pead_ear1": {
+  "block": "EVT",
+  "definition": "abnormal return (r_1d - t2 EW mean) on the reaction session of an item-2.02 8-K whose reaction session is within the last 1 session(s) (0 = today), else 0",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t (window after 15:40 ET of t-1); NaN if the name has no 8-K coverage at t (as base E)",
+  "expected_sign": "+ (PEAD day 1)",
+  "where_else_used": "base ear_last (no recency gate); M-022 days_since_earn",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5124,
+  "nan_rate_t10_rows": 0.462
+ },
+ "pead_ear2": {
+  "block": "EVT",
+  "definition": "abnormal return (r_1d - t2 EW mean) on the reaction session of an item-2.02 8-K whose reaction session is within the last 2 session(s) (0 = today), else 0",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t (window after 15:40 ET of t-1); NaN if the name has no 8-K coverage at t (as base E)",
+  "expected_sign": "+ (PEAD day 2)",
+  "where_else_used": "base ear_last (no recency gate); M-022 days_since_earn",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5124,
+  "nan_rate_t10_rows": 0.462
+ },
+ "pead_ear3": {
+  "block": "EVT",
+  "definition": "abnormal return (r_1d - t2 EW mean) on the reaction session of an item-2.02 8-K whose reaction session is within the last 3 session(s) (0 = today), else 0",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t (window after 15:40 ET of t-1); NaN if the name has no 8-K coverage at t (as base E)",
+  "expected_sign": "+ (PEAD day 3)",
+  "where_else_used": "base ear_last (no recency gate); M-022 days_since_earn",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5124,
+  "nan_rate_t10_rows": 0.462
+ },
+ "pead_av1": {
+  "block": "EVT",
+  "definition": "vol_z_1d on the reaction session of an item-2.02 8-K within the last 1 session(s), else 0 (announcement-day abnormal volume)",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t (window after 15:40 ET of t-1); NaN if the name has no 8-K coverage at t (as base E)",
+  "expected_sign": "+ (high-attention earnings drift)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5124,
+  "nan_rate_t10_rows": 0.462
+ },
+ "pead_av2": {
+  "block": "EVT",
+  "definition": "vol_z_1d on the reaction session of an item-2.02 8-K within the last 2 session(s), else 0 (announcement-day abnormal volume)",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t (window after 15:40 ET of t-1); NaN if the name has no 8-K coverage at t (as base E)",
+  "expected_sign": "+ (high-attention earnings drift)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5125,
+  "nan_rate_t10_rows": 0.462
+ },
+ "pead_av3": {
+  "block": "EVT",
+  "definition": "vol_z_1d on the reaction session of an item-2.02 8-K within the last 3 session(s), else 0 (announcement-day abnormal volume)",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t (window after 15:40 ET of t-1); NaN if the name has no 8-K coverage at t (as base E)",
+  "expected_sign": "+ (high-attention earnings drift)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5125,
+  "nan_rate_t10_rows": 0.462
+ },
+ "pr_1d": {
+  "block": "EVT",
+  "definition": "1 if an 8-K with item 7.01 or 8.01 (press release / Reg FD) falls in today's window",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t (window after 15:40 ET of t-1); NaN if the name has no 8-K coverage at t (as base E)",
+  "expected_sign": "? (news)",
+  "where_else_used": "base f701_1d / f801_1d",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5124,
+  "nan_rate_t10_rows": 0.462
+ },
+ "pr_5d": {
+  "block": "EVT",
+  "definition": "1 if an item 7.01/8.01 8-K falls in the last 5 session windows",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t (window after 15:40 ET of t-1); NaN if the name has no 8-K coverage at t (as base E)",
+  "expected_sign": "?",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5124,
+  "nan_rate_t10_rows": 0.462
+ },
+ "bm_nonews": {
+  "block": "EVT",
+  "definition": "sign(r_1d) if |r_1d| > 5% and NO 8-K in the last 3 session windows, else 0 (Chan 2003: no-news moves reverse)",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t (window after 15:40 ET of t-1); NaN if the name has no 8-K coverage at t (as base E)",
+  "expected_sign": "- (reversal of no-news moves)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5127,
+  "nan_rate_t10_rows": 0.462
+ },
+ "bm_news": {
+  "block": "EVT",
+  "definition": "sign(r_1d) if |r_1d| > 5% and an 8-K in the last 3 session windows, else 0 (Chan 2003: news moves drift)",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t (window after 15:40 ET of t-1); NaN if the name has no 8-K coverage at t (as base E)",
+  "expected_sign": "+ (drift after news moves)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5127,
+  "nan_rate_t10_rows": 0.462
+ },
+ "ins_net30": {
+  "block": "EVT",
+  "definition": "Form 4 open-market net buy value (P minus S) filed in the last 30 calendar days / dv20",
+  "availability_lag": "Form 4 filing date < calendar day of t (same-day filings may be accepted until 22:00 ET); 0 if no filing; NaN if the name has no 8-K coverage at t",
+  "expected_sign": "+ (insider buying)",
+  "where_else_used": "M-022 ins_net_90 (90-day version, same scaling)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5128,
+  "nan_rate_t10_rows": 0.462
+ },
+ "ins_net90": {
+  "block": "EVT",
+  "definition": "Form 4 open-market net buy value (P minus S) filed in the last 90 calendar days / dv20",
+  "availability_lag": "Form 4 filing date < calendar day of t (same-day filings may be accepted until 22:00 ET); 0 if no filing; NaN if the name has no 8-K coverage at t",
+  "expected_sign": "+",
+  "where_else_used": "M-022 ins_net_90",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5128,
+  "nan_rate_t10_rows": 0.462
+ },
+ "ins_nbuy30": {
+  "block": "EVT",
+  "definition": "number of distinct insiders (owner CIK) with an open-market purchase filed in the last 30 days",
+  "availability_lag": "Form 4 filing date < calendar day of t (same-day filings may be accepted until 22:00 ET); 0 if no filing; NaN if the name has no 8-K coverage at t",
+  "expected_sign": "+",
+  "where_else_used": "M-022 ins_nbuy_90 (count of purchases)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5124,
+  "nan_rate_t10_rows": 0.462
+ },
+ "ins_cluster": {
+  "block": "EVT",
+  "definition": "1 if >= 3 distinct insiders bought in the last 30 days (cluster buy)",
+  "availability_lag": "Form 4 filing date < calendar day of t (same-day filings may be accepted until 22:00 ET); 0 if no filing; NaN if the name has no 8-K coverage at t",
+  "expected_sign": "+ (Cohen-Malloy-Pomorski / cluster-buy literature)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5124,
+  "nan_rate_t10_rows": 0.462
+ },
+ "ins_buy5": {
+  "block": "EVT",
+  "definition": "1 if any open-market purchase was filed in the last 5 sessions",
+  "availability_lag": "Form 4 filing date < calendar day of t (same-day filings may be accepted until 22:00 ET); 0 if no filing; NaN if the name has no 8-K coverage at t",
+  "expected_sign": "+",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5124,
+  "nan_rate_t10_rows": 0.462
+ },
+ "days_since_8k": {
+  "block": "EVT",
+  "definition": "calendar days since the latest 8-K of any item available at t (cap 400)",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t (window after 15:40 ET of t-1); NaN if the name has no 8-K coverage at t (as base E)",
+  "expected_sign": "? (news recency)",
+  "where_else_used": "base days_since_202 (earnings only)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.5124,
+  "nan_rate_t10_rows": 0.462
+ },
+ "tom": {
+  "block": "CAL",
+  "definition": "turn of month: last session of the month or one of the first 3 sessions",
+  "availability_lag": "0 (exchange calendar, known in advance)",
+  "expected_sign": "+ (Ariel / Lakonishok-Smidt turn-of-month)",
+  "where_else_used": "none (new)",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "mend": {
+  "block": "CAL",
+  "definition": "last session of the month",
+  "availability_lag": "0 (exchange calendar, known in advance)",
+  "expected_sign": "+",
+  "where_else_used": "none (new)",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "pre_hol": {
+  "block": "CAL",
+  "definition": "session before an exchange holiday (a weekday is skipped before the next session)",
+  "availability_lag": "0 (exchange calendar, known in advance)",
+  "expected_sign": "+ (pre-holiday effect)",
+  "where_else_used": "none (new)",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "opex": {
+  "block": "CAL",
+  "definition": "monthly option expiration session (3rd Friday, or the session before it if a holiday)",
+  "availability_lag": "0 (exchange calendar, known in advance)",
+  "expected_sign": "? (pinning / OPEX week)",
+  "where_else_used": "none (new)",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "earn_season": {
+  "block": "CAL",
+  "definition": "share of covered t2 names with an item-2.02 8-K in the last 5 session windows (earnings-season intensity)",
+  "availability_lag": "8-K acceptance <= 15:40 ET of t",
+  "expected_sign": "? (Savor-Wilson earnings-season premium)",
+  "where_else_used": "none (new)",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "idx_d50": {
+  "block": "MKT",
+  "definition": "t2 equal-weight index distance to its SMA50 in index-ATR14 units (|daily change| Wilder average)",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "? (regime)",
+  "where_else_used": "none (new); base breadth_50/200 are the breadth versions",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "idx_d200": {
+  "block": "MKT",
+  "definition": "t2 equal-weight index distance to its SMA200 in index-ATR14 units (|daily change| Wilder average)",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "? (regime)",
+  "where_else_used": "none (new); base breadth_50/200 are the breadth versions",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "mkt_rev1": {
+  "block": "MKT",
+  "definition": "sign(t2 EW r_1d) x r_1d: on up-market days ranks = r_1d, on down days = -r_1d (reversal conditional on market direction)",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "? (reversal stronger after down days?)",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0019,
+  "nan_rate_t10_rows": 0.0001
+ },
+ "mkt_rev5": {
+  "block": "MKT",
+  "definition": "sign(t2 EW r_5d) x r_1d",
+  "availability_lag": "0 (bar close t)",
+  "expected_sign": "?",
+  "where_else_used": "none (new)",
+  "kind": "xs",
+  "nan_rate_all_rows": 0.0019,
+  "nan_rate_t10_rows": 0.0001
+ },
+ "breadth_thr": {
+  "block": "MKT",
+  "definition": "5-session change of breadth_50 (breadth thrust)",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "+ (Zweig thrust)",
+  "where_else_used": "Cockpit home breadth (build_home.py wbreadth)",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "vix_ch5": {
+  "block": "MKT",
+  "definition": "log(VIX close t-1 / VIX close t-6) (5-session VIX change, lagged one session as the base vix_lag1)",
+  "availability_lag": "1 session (close t-1)",
+  "expected_sign": "+ (fear spikes precede overnight rebounds)",
+  "where_else_used": "base vix_lag1",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ },
+ "qqq_vs_ew5": {
+  "block": "MKT",
+  "definition": "QQQ r_5d minus the t2 EW index r_5d (growth vs broad market)",
+  "availability_lag": "0 (date level, t2 universe at t)",
+  "expected_sign": "?",
+  "where_else_used": "index proxy in sp500-dashboard ohlcv.parquet",
+  "kind": "date",
+  "nan_rate_all_rows": 0.0,
+  "nan_rate_t10_rows": 0.0
+ }
+}

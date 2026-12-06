@@ -2,7 +2,7 @@
  "model": "M-023 X6 (3-seed)",
  "status": "SHADOW \u2014 NOT FIT \u2014 no orders",
  "rating": "NOT FIT (VAL_M-023_v1) - shadow only",
- "generated_utc": "2026-12-04T01:44:52+00:00",
+ "generated_utc": "2026-12-05T02:49:14+00:00",
  "triggers": {
   "RED": "after >= 60 settled sessions: 60-session rolling X6 top-10 net (40 bp) < -10 bp/day OR 60-session rolling daily-IC NW t < 0",
   "AMBER": "top-10 overlap snapshot-vs-close scoring < 50% on the latest settled session OR a freshness check fails",
@@ -10,16 +10,17 @@
  },
  "sessions_settled": 35,
  "freshness": {
-  "last_completed_session": "2026-12-03",
+  "last_completed_session": "2026-12-04",
   "latest_snapshot": "2026-12-03",
-  "sessions_since_first_snapshot": 42,
+  "sessions_since_first_snapshot": 43,
   "missing_snapshots": [
    "2026-10-30",
    "2026-11-04",
    "2026-11-05",
    "2026-11-12",
    "2026-11-16",
-   "2026-11-17"
+   "2026-11-17",
+   "2026-12-04"
   ],
   "unsettled": [
    "2026-12-03"
@@ -243,7 +244,10 @@
   "b6_top10_ex_co_bp": 32.98034572168859,
   "b3_top10_ex_co_bp": -45.44241612976621
  },
- "verdict": "GREEN",
- "reasons": [],
+ "verdict": "AMBER",
+ "reasons": [
+  "no snapshot for the last completed session 2026-12-04",
+  "ohlcv.parquet last US bar 2026-12-03 < last completed session 2026-12-04"
+ ],
  "dry_run": false
 }

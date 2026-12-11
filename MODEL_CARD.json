@@ -3,7 +3,7 @@
  "name": "Next-Day Upside Ranker",
  "slug": "next-day-upside",
  "category": "Equity · cross-sectional ML · overnight (close→open) ranking · US",
- "asset_class": "US equities (SHADOW only)",
+ "asset_class": "US equities (retired 2026-12-05; was SHADOW only)",
  "summary": {
   "region": [
    "US"
@@ -51,7 +51,19 @@
  "horizon_sessions": 1,
  "benchmark": "EW universe overnight",
  "target_return": null,
- "status": "validated — NOT FIT (shadow only)",
+ "status": "retired 2026-12-05 (owner decision D-018) — NOT FIT; shadow + settle jobs stopped, 35 shadow nights kept as the record",
+ "retired": {
+  "date": "2026-12-05",
+  "by": "Digant (owner)",
+  "decision": "D-018",
+  "recorded": "2026-12-11 — the jobs stopped on 2026-12-05 but the card and the decision log were only brought in line on 2026-12-11",
+  "reason": "Validated NOT FIT on 2026-10-06 (both uses fail the 2026 acceptance window; the 15:35 ET decision time cuts the backtest edge ~43%) and no site page reads its output. The live shadow agreed: the X6 top-10 basket lost money overnight in 35 nights. Retiring removed 15 job firings a week from a run queue that had three out-of-memory events that week.",
+  "status_before": "validated — NOT FIT (shadow only)",
+  "job": "launchd com.digant.m023.shadow (03:35 / 04:35 SGT Tue–Sat, code/score_shadow.py) and com.digant.m023.settle (07:45 SGT Tue–Sat, code/settle_shadow.py) booted out 2026-12-05; both plists kept in the LaunchAgents retired/ folder",
+  "record": "35 shadow nights 2026-10-06 → 2026-12-02 in results/shadow/ledger.parquet (+ settle_<date>.parquet, daily.parquet); validation docs/VAL_M-023_v1.md; owner report docs/OWNER_REPORT.md. Nothing deleted.",
+  "live_at_retirement": "X6 top-10: overnight −32.4 bp/night gross (t −0.63), −52.4 bp net of 20 bp, excess −35.4 bp (t −0.86), 40% up nights, −1,835 bp cumulative net over 35 nights; X6 top-20 excess −17.5 bp (t −0.41). Backtest 2017–2025: +47 gross / +27 net.",
+  "undo": "move both plists back and launchctl bootstrap them; set status back and reopen D-018"
+ },
  "owner": "Digant",
  "created": "2026-10-06",
  "version": "v1",
@@ -84,12 +96,12 @@
   "override": null
  },
  "frequency": {
-  "scoring": "daily",
-  "scoring_note": "code/score_shadow.py at 15:35 ET via launchd com.digant.m023.shadow (03:35 and 04:35 SGT Tue–Sat; the ET guard 15:20–15:52 keeps the slot that matches US DST); settlement code/settle_shadow.py 07:45 SGT Tue–Sat (com.digant.m023.settle)",
+  "scoring": "n/a",
+  "scoring_note": "retired 2026-12-05 (D-018): the 03:35 / 04:35 SGT scoring job and the 07:45 SGT settlement job are booted out; no new lists are scored",
   "data_refresh": "daily",
-  "retrain": "n/a (none until re-submission; VAL §7.2–7.3)",
+  "retrain": "n/a (retired)",
   "revalidation": "6m",
-  "monitoring": "daily settle -> results/shadow/latest.json. RED: after ≥ 60 settled sessions, 60-session rolling X6 top-10 net (40 bp) < −10 bp/day OR 60-session rolling daily-IC NW t < 0. AMBER: top-10 overlap of snapshot-vs-close scoring < 50% on the latest session OR a freshness check fails. GREEN otherwise (operational only; rating stays NOT FIT). Monthly report docs/MON_M-023_<YYYY-MM>.md; plan docs/MON_M-023_plan.md"
+  "monitoring": "none (retired 2026-12-05); results/shadow/ledger.parquet and the last monitoring block stay as the record"
  },
  "materiality": {
   "rating": "Low",
@@ -107,7 +119,7 @@
   "last_validation": "2026-10-06",
   "next_validation": null,
   "overdue": false,
-  "note": "No retrain until re-submission (VAL §7.2–7.3); re-validation after ≥ 120 shadow sessions (~Apr 2027)."
+  "note": "Retired 2026-12-05 (D-018): no retrain, no re-validation."
  },
  "links": {
   "code": "code/",
@@ -844,7 +856,7 @@
   "shadow_lists": null,
   "outputs_note": "SHADOW list — validated NOT FIT, no orders. Scored 15:35 ET (03:35/04:35 SGT) from a TradingView snapshot; settled next morning at official close/open prints. First list 2026-10-07 03:35 SGT."
  },
- "outputs_note": "SHADOW list — validated NOT FIT, no orders. Scored 15:35 ET (03:35/04:35 SGT) from a TradingView snapshot; settled next morning at official close/open prints. First list 2026-10-07 03:35 SGT.",
+ "outputs_note": "Retired 2026-12-05 (D-018) — last SHADOW list scored 2026-12-02 (15:35 ET); validated NOT FIT, never traded.",
  "monitoring": {
   "psi_max": 0.0585,
   "status": "ok",
